@@ -1,0 +1,136 @@
+# Ember & Sprigs shop
+
+A mobile-first shop for Ember & Sprigs homemade stovetop simmer pots. It has a home page, a shop, a "Find Your Scent" quiz, an animated Simmer Pot cart with the bundle discount, and secure Stripe Checkout with local pickup or shipping and an optional gift note.
+
+The site is plain HTML, CSS and JavaScript with no build step. The only server code is one small function that starts Stripe Checkout. Customers type their card on Stripe's own page, so card numbers never touch your site.
+
+---
+
+## 1. Run it on your computer
+
+You need [Node.js](https://nodejs.org) version 20.6 or newer.
+
+```bash
+npm install
+cp .env.example .env      # then put your Stripe test key in .env (see step 4)
+npm run dev
+```
+
+Open http://localhost:3000. Everything works without a Stripe key except the final Checkout button, which shows a friendly "not set up yet" message until you add one.
+
+To check the pricing rule and checkout setup still work after you change things, run `npm test`.
+
+---
+
+## 2. Change products and prices
+
+**Everything lives in one file: `public/store.config.js`.** Open it in any text editor.
+
+| What you want to change | Where in the file |
+| --- | --- |
+| Large or Mini price | `sizes` → `price` |
+| Bundle prices (now $8.50 and $4) | `sizes` → `bundlePrice` |
+| How many pots unlock the bundle (now 3) | `bundle` → `minPots` |
+| Turn the bundle deal off | `bundle` → `enabled: false` |
+| Scent names, descriptions, ingredients | `scents` |
+| Gift set names, prices, descriptions | `giftSets` (the CrocPot and Glasspot prices are placeholders) |
+| Shipping price, free-shipping amount | `fulfillment` → `shipping` |
+| Pickup location and instructions | `fulfillment` → `pickup` |
+| Turn the gift note on or off | `giftNote` → `enabled` |
+
+Rules:
+- Prices are plain dollars: `8.5` means $8.50.
+- Keep the quotes and commas as they are.
+- Gift sets never count toward the bundle and are never discounted. That's built in.
+- To add a scent, copy one whole `{ ... },` block in `scents`, then change it. Give it a new, unique `id` (lowercase with dashes).
+- `art` picks the little illustrated ingredients for the placeholder picture and the cart pot. The choices are: `orange`, `cinnamon`, `cranberry`, `pine`, `anise`, `apple`, `clove`, `rosemary`, `ginger`.
+
+The checkout server reads this same file, so prices charged always match the prices shown. Nobody can change a price from their browser.
+
+Items still marked `PLACEHOLDER` in the file: the CrocPot and Glasspot gift set prices and descriptions, and the pickup location.
+
+---
+
+## 3. Add product photos
+
+1. Save your photos in `public/images/products/`. Landscape 4:3 works best, about 1200 × 900 pixels, as JPG or WebP (under ~300 KB each keeps the site fast).
+2. In `public/store.config.js`, set that product's `image`:
+   ```js
+   image: "/images/products/sweater-weather.jpg",
+   ```
+3. Refresh. Any product without a photo keeps showing its illustrated placeholder.
+
+The words of "Our story" are in `public/index.html`. Look for the `OUR STORY` comment.
+
+---
+
+## 4. Stripe setup (test mode first)
+
+1. Create a free account at https://dashboard.stripe.com.
+2. Make sure **Test mode** is switched on (toggle at the top of the dashboard).
+3. Go to **Developers → API keys** and copy the **Secret key** (it starts with `sk_test_`).
+4. Paste it into `.env`:
+   ```
+   STRIPE_SECRET_KEY=sk_test_...
+   ```
+5. Restart `npm run dev`, add something to the cart and press **Checkout securely**.
+6. Pay with Stripe's test card `4242 4242 4242 4242`, any future expiry date, any CVC and any ZIP code. No real money moves.
+7. See the test order under **Payments** in your Stripe dashboard. The pickup or shipping choice is in the payment's metadata, the shipping address is on the payment, and the gift note shows as a custom field.
+
+Only the secret key is needed. **Never** put it in any file inside `public/`, and never commit `.env` (it's already in `.gitignore`).
+
+### Going live (taking real payments)
+
+1. In Stripe, finish **Activate payments** (business and bank details).
+2. Switch **Test mode** off and copy the live **Secret key** (`sk_live_...`) from **Developers → API keys**.
+3. On your host (Netlify or Vercel, below), change the `STRIPE_SECRET_KEY` environment variable to the live key, and set `SITE_URL` to your real address, like `https://emberandsprigs.com`.
+4. Redeploy. Place one small real order to confirm, then refund it from the Stripe dashboard.
+
+To go back to testing, put the `sk_test_` key back.
+
+Tip: under **Settings → Emails** in Stripe, turn on "Successful payments" so customers get an automatic receipt.
+
+---
+
+## 5. Put it online
+
+The project is ready for both Netlify and Vercel. **Use Netlify for the shop:** its free plan allows business sites. Vercel's free "Hobby" plan is for non-commercial use only, so a store there needs its paid Pro plan.
+
+### Netlify (recommended)
+
+1. Put this folder in a GitHub repository.
+2. At https://app.netlify.com, choose **Add new site → Import an existing project** and pick the repository. `netlify.toml` sets everything up.
+3. Under **Site configuration → Environment variables**, add `STRIPE_SECRET_KEY` and `SITE_URL`.
+4. Deploy. Checkout runs from `netlify/functions/checkout.js`.
+
+### Vercel (paid Pro plan for a shop)
+
+1. Put this folder in a GitHub repository.
+2. At https://vercel.com, choose **Add New → Project** and import the repository. No build settings are needed (`vercel.json` handles it).
+3. Under **Settings → Environment Variables**, add `STRIPE_SECRET_KEY` and `SITE_URL`.
+4. Deploy. Checkout runs from `api/checkout.js`.
+
+After you change `store.config.js` or add photos, push the change to GitHub and the site redeploys on its own.
+
+---
+
+## How it's organized
+
+```
+public/
+  store.config.js     ← products, prices, bundle rule, shipping, pickup (edit me)
+  index.html          home page: hero, featured scents, our story, how to simmer
+  shop.html           all scents and gift sets
+  quiz.html           Find Your Scent quiz (questions are at the top of js/quiz.js)
+  success.html        thank-you page after paying
+  css/styles.css      colors, fonts and layout (brand colors at the top)
+  js/pricing.js       the bundle discount math (shared with the server)
+  js/cart.js          the Simmer Pot cart and drawer
+  js/art.js           the illustrated ingredients and pots
+  images/products/    your product photos
+lib/checkout.js       builds the Stripe Checkout session
+api/checkout.js       Vercel function
+netlify/functions/    Netlify function
+server.js             local dev server
+tests/                pricing and checkout tests (npm test)
+```

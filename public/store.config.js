@@ -1,0 +1,179 @@
+/* =====================================================================
+   EMBER & SPRIGS STORE SETTINGS
+   ---------------------------------------------------------------------
+   This is the ONE file you edit to change products, prices, the bundle
+   discount, shipping, and pickup details. Both the website and the
+   checkout server read from here, so a change here updates everything.
+
+   Tips:
+   - Prices are in dollars (10 means $10.00, 8.5 means $8.50).
+   - Keep the quotes and commas exactly as they are.
+   - Anything marked PLACEHOLDER is waiting for real details.
+   - After editing, refresh the site (or redeploy) to see the change.
+   ===================================================================== */
+
+const storeConfig = {
+  storeName: "Ember & Sprigs",
+  currency: "usd",
+
+  /* ---------- Simmer pot sizes and prices ---------- */
+  sizes: {
+    large: { label: "Large", price: 10, bundlePrice: 8.5 },
+    mini: { label: "Mini", price: 5, bundlePrice: 4 },
+  },
+
+  /* ---------- The bundle discount rule ----------
+     When the cart has at least `minPots` simmer pots (any mix of scents
+     and sizes), every pot switches to its `bundlePrice` above.
+     Gift sets never count toward this and are never discounted. */
+  bundle: {
+    enabled: true,
+    minPots: 3,
+  },
+
+  /* ---------- Simmer pot scents ----------
+     `id` is used in links and must stay lowercase-with-dashes and unique.
+     `blurb` (optional) shows under the name on the product card.
+     `image` is a photo path inside /public (leave "" to show the
+     illustrated placeholder). `ingredients` show as little tags. */
+  scents: [
+    {
+      id: "sweater-weather",
+      name: "Sweater Weather",
+      tagline: "Like pulling on your favorite knit.",
+      blurb: "Cozy sweaters, warm blankets, and something wonderful simmering on the stove, Sweater Weather feels like your favorite cozy day wrapped up in a bag!",
+      description:
+        "Orange and apple slices with ginger, cloves, cinnamon sticks and star anise, finished with pumpkin pie spice and nutmeg.",
+      ingredients: ["Orange slices", "Apple slices", "Ginger", "Cloves", "Cinnamon sticks", "Star anise", "Pumpkin pie spice", "Nutmeg"],
+      image: "/images/products/sweater-weather.jpg",
+      art: ["orange", "apple", "ginger", "cinnamon", "anise"],
+    },
+    {
+      id: "winter-bourbon-wassail",
+      name: "Winter Bourbon Wassail",
+      tagline: "A merry mug by the fire.",
+      blurb: "A little bourbon, a little spice, and a whole lot of holiday warmth. Winter Bourbon Wassail is our richest, coziest simmer pot blend, perfect with a crackling fireplace, holiday cocktails, and cozy evenings by the Christmas tree.",
+      description:
+        "Bourbon-soaked apple slices with orange, lemon, ginger and warm mulling spices like allspice, star anise and cloves.",
+      ingredients: ["Bourbon-soaked apple slices", "Orange slices", "Lemon slice", "Cinnamon sticks", "Cinnamon", "Ginger", "Nutmeg", "Allspice", "Star anise", "Cranberries", "Cloves", "Sea salt"],
+      image: "/images/products/winter-bourbon-wassail.jpg",
+      art: ["orange", "apple", "cranberry", "anise", "cinnamon"],
+    },
+    {
+      id: "christmas-tree-farm",
+      name: "Christmas Tree Farm",
+      tagline: "Fresh-cut evergreen, right at home.",
+      blurb: "There's nothing quite like the scent of fresh evergreens during the holidays. Christmas Tree Farm is a woodsy, festive simmer pot blend inspired by crisp winter air, freshly cut Christmas trees, and the magic of the season.",
+      description:
+        "Cedar sprigs and balsam fir with juniper, cardamom and pink peppercorns, brightened by apple, orange and cranberries.",
+      ingredients: ["Dried apple", "Dried orange", "Cedar sprigs", "Balsam fir", "Juniper berries", "Cardamom", "Allspice berries", "Cloves", "Cinnamon sticks", "Cranberries", "Pink peppercorns"],
+      image: "/images/products/christmas-tree-farm.jpg",
+      art: ["pine", "cranberry", "orange", "apple", "cinnamon"],
+    },
+    {
+      id: "gingerbread-kisses",
+      name: "Gingerbread Kisses",
+      tagline: "The kitchen on baking day.",
+      blurb: "Sugar, spice, and everything Christmas nice. Gingerbread Kisses is a sweet and spicy simmer pot blend that brings all the nostalgia of holiday baking into your home.",
+      description:
+        "Ginger and orange slices with cinnamon sticks, cranberries, nutmeg and a sweet touch of vanilla.",
+      ingredients: ["Ginger", "Orange slices", "Cinnamon sticks", "Cranberries", "Nutmeg", "Vanilla"],
+      image: "/images/products/gingerbread-kisses.jpg",
+      art: ["ginger", "orange", "cinnamon", "cranberry"],
+    },
+    {
+      id: "spiced-apple-pie",
+      name: "Spiced Apple Pie",
+      tagline: "A slice of autumn, still warm.",
+      blurb: "Who needs to bake when your whole house can smell like fresh apple pie? Spiced Apple Pie is a warm and comforting simmer pot blend inspired by everyone's favorite homemade holiday dessert.",
+      description:
+        "Dried apple with cinnamon, cloves, star anise, vanilla, apple pie spice and nutmeg for that just-baked pie smell.",
+      ingredients: ["Dried apple", "Cinnamon", "Cloves", "Star anise", "Vanilla", "Apple pie spice", "Nutmeg"],
+      image: "/images/products/spiced-apple-pie.jpg",
+      art: ["apple", "cinnamon", "anise", "clove"],
+    },
+    {
+      id: "winter-solstice",
+      name: "Winter Solstice",
+      tagline: "The quiet glow of the longest night.",
+      description:
+        "A bright, botanical blend of hibiscus tea, rose hips, tangerine peel and cranberries with spruce, balsam, rosemary and warm spice.",
+      ingredients: ["Cloves", "Cinnamon sticks", "Hibiscus tea", "Rosemary sprigs", "Ginger", "Cranberries", "Juniper berries", "Orange slices", "Apple slices", "Tangerine peel", "Spruce sprigs", "Rose hips", "Balsam"],
+      image: "",
+      art: ["orange", "cranberry", "pine", "rosemary", "apple"],
+    },
+  ],
+
+  /* ---------- Gift sets ----------
+     Gift sets have one fixed price. They never count toward the bundle
+     and are never discounted. */
+  giftSets: [
+    {
+      id: "gift-set-mini",
+      name: "Gift Set-Mini",
+      price: 20,
+      description:
+        "One Mini of every blend, wrapped and ready to give. A perfect way to try them all.",
+      image: "",
+      art: ["orange", "pine", "cinnamon"],
+    },
+    {
+      id: "crocpot-gift-set",
+      name: "CrocPot Gift Set",
+      price: 35, // PLACEHOLDER PRICE: change me
+      description:
+        "Everything for slow-cooker simmering, gift-boxed with a bow.", // PLACEHOLDER: what's inside?
+      image: "",
+      art: ["apple", "anise", "cranberry"],
+    },
+    {
+      id: "glasspot-gift-set",
+      name: "Glasspot Gift Set",
+      price: 45, // PLACEHOLDER PRICE: change me
+      description:
+        "A glass simmer pot paired with our favorite blends. Pretty on any stovetop.", // PLACEHOLDER: what's inside?
+      image: "",
+      art: ["pine", "orange", "rosemary"],
+    },
+  ],
+
+  /* ---------- Getting the order to the customer ---------- */
+  fulfillment: {
+    pickup: {
+      enabled: true,
+      label: "Local pickup (free)",
+      location: "Your Town, ST", // PLACEHOLDER: pickup town or spot
+      instructions: "We'll email you to arrange a pickup time.", // PLACEHOLDER
+    },
+    shipping: {
+      enabled: true,
+      label: "Standard shipping",
+      flatRate: 8, // flat shipping price in dollars
+      freeOver: 0, // Free shipping when the order is at least this much. 0 = never free.
+      allowedCountries: ["US"],
+      deliveryEstimate: { min: 3, max: 7 }, // business days
+    },
+  },
+
+  /* ---------- Made to order ----------
+     Your processing time, shown on the shop page, in the cart and on
+     Stripe's payment page. Change the wording or days any time. */
+  madeToOrder: {
+    note: "Handmade in small batches. Orders are ready in 5 to 7 days, often sooner if your blend is in stock.",
+  },
+
+  /* ---------- Social media ----------
+     Paste the full link to each page. Leave "" to hide one. */
+  social: {
+    instagram: "https://www.instagram.com/", // PLACEHOLDER: your Instagram link
+    facebook: "https://www.facebook.com/", // PLACEHOLDER: your Facebook page link
+  },
+
+  /* ---------- Checkout extras ---------- */
+  giftNote: {
+    enabled: true,
+    maxLength: 255, // Stripe allows up to 255 characters
+  },
+};
+
+export default storeConfig;
