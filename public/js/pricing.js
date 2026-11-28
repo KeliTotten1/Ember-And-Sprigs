@@ -7,7 +7,7 @@ const toCents = (dollars) => Math.round(Number(dollars) * 100);
 const MAX_QTY = 50;
 
 export function itemKey(item) {
-  return item.type === "gift" ? `gift:${item.id}` : `pot:${item.id}:${item.size}`;
+  return item.type === "gift" ? `gift:${item.id}${item.style ? `:${item.style}` : ""}` : `pot:${item.id}:${item.size}`;
 }
 
 /**
@@ -30,7 +30,10 @@ export function priceCart(items, config) {
     } else if (raw.type === "gift") {
       const gift = config.giftSets.find((g) => g.id === raw.id);
       if (!gift) continue;
-      clean.push({ type: "gift", id: gift.id, qty: q, gift });
+      // Gift sets with styles need a valid style; others ignore it.
+      const style = gift.styles?.length ? gift.styles.find((st) => st.id === raw.style) : undefined;
+      if (gift.styles?.length && !style) continue;
+      clean.push({ type: "gift", id: gift.id, style: style?.id, styleInfo: style, qty: q, gift });
     }
   }
 
@@ -62,8 +65,9 @@ export function priceCart(items, config) {
       key: itemKey(i),
       type: "gift",
       id: i.id,
+      style: i.style,
       name: i.gift.name,
-      variant: "Gift set",
+      variant: i.styleInfo ? `${i.styleInfo.label}${i.styleInfo.detail ? ` (${i.styleInfo.detail})` : ""}` : "Gift set",
       qty: i.qty,
       unitCents: unit,
       regularUnitCents: unit,

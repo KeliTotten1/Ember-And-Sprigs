@@ -13,7 +13,7 @@ let lastFocus = null;
 function load() {
   try {
     const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    return priceCart(parsed, config).lines.map(({ type, id, size, qty }) => ({ type, id, size, qty }));
+    return priceCart(parsed, config).lines.map(({ type, id, size, style, qty }) => ({ type, id, size, style, qty }));
   } catch {
     return [];
   }
@@ -34,7 +34,7 @@ export function addToCart(item, qty = 1) {
   const key = itemKey(item);
   const existing = items.find((i) => itemKey(i) === key);
   if (existing) existing.qty = Math.min(existing.qty + qty, 50);
-  else items.push({ type: item.type, id: item.id, size: item.size, qty });
+  else items.push({ type: item.type, id: item.id, size: item.size, style: item.style, qty });
   save();
   render({ bump: true });
   const before = priceCart(items.map((i) => (itemKey(i) === key ? { ...i, qty: i.qty - qty } : i)), config);
@@ -53,7 +53,11 @@ function setQty(key, qty) {
 }
 
 function productName(item) {
-  if (item.type === "gift") return config.giftSets.find((g) => g.id === item.id)?.name ?? "Gift set";
+  if (item.type === "gift") {
+    const gift = config.giftSets.find((g) => g.id === item.id);
+    const style = gift?.styles?.find((st) => st.id === item.style);
+    return `${gift?.name ?? "Gift set"}${style ? ` (${style.label})` : ""}`;
+  }
   const scent = config.scents.find((s) => s.id === item.id);
   return `${scent?.name ?? "Simmer pot"} (${config.sizes[item.size]?.label ?? ""})`;
 }
@@ -135,7 +139,7 @@ function render({ bump = false } = {}) {
     <li class="cart-line">
       <div>
         <h3>${l.name}</h3>
-        <div class="variant">${l.type === "pot" ? `${l.variant} simmer pot` : "Gift set · not part of bundle"}</div>
+        <div class="variant">${l.type === "pot" ? `${l.variant} simmer pot` : l.style ? `${l.variant} · gift set` : "Gift set · not part of bundle"}</div>
       </div>
       <div class="price">
         ${l.discounted ? `<s aria-label="was">${formatMoney(l.regularUnitCents * l.qty)}</s><span class="deal">${formatMoney(l.lineCents)}</span>` : formatMoney(l.lineCents)}

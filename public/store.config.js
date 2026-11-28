@@ -106,7 +106,8 @@ const storeConfig = {
 
   /* ---------- Gift sets ----------
      Gift sets have one fixed price. They never count toward the bundle
-     and are never discounted. */
+     and are never discounted. `includes` (optional) lists what's inside.
+     `styles` (optional) lets the customer choose a style or color. */
   giftSets: [
     {
       id: "gift-set-mini",
@@ -120,19 +121,26 @@ const storeConfig = {
     {
       id: "crocpot-gift-set",
       name: "CrocPot Gift Set",
-      price: 35, // PLACEHOLDER PRICE: change me
+      price: 48,
       description:
-        "Everything for slow-cooker simmering, gift-boxed with a bow.", // PLACEHOLDER: what's inside?
-      image: "",
+        "A little luxury, a little warmth and a whole lot of cozy! Give someone special the ultimate cozy home experience with this beautifully assembled holiday gift set. Handcrafted and packaged with care in Syracuse, Utah.",
+      includes: ["Electric mini crockpot", "Two full-size handcrafted simmer pot blends", "One mini simmer pot blend", "Wooden spoon", "Decorative ribbon and festive botanical accents", "Beautiful, ready-to-gift packaging"],
+      image: "/images/products/crocpot-gift-set-both.jpg",
+      // Styles the customer picks from. Each needs a unique lowercase `id`.
+      styles: [
+        { id: "woodland-green", label: "Woodland Christmas", detail: "Forest Green", image: "/images/products/crocpot-gift-set-green.jpg" },
+        { id: "comfort-white", label: "Christmas Comfort", detail: "Winter White", image: "/images/products/crocpot-gift-set-white.jpg" },
+      ],
       art: ["apple", "anise", "cranberry"],
     },
     {
       id: "glasspot-gift-set",
-      name: "Glasspot Gift Set",
-      price: 45, // PLACEHOLDER PRICE: change me
+      name: "Glass Simmer Pot Gift Set",
+      price: 36,
       description:
-        "A glass simmer pot paired with our favorite blends. Pretty on any stovetop.", // PLACEHOLDER: what's inside?
-      image: "",
+        "Give the gift of cozy this Christmas! Handcrafted simmer pot blends made with real dried fruits, fragrant spices and natural botanicals, beautifully packaged and ready to give. Perfect for teachers, coworkers, neighbors, hostess gifts or anyone who loves a cozy home.",
+      includes: ["Glass simmer pot", "Three mini simmer pot blends", "Decorative ribbon and festive botanical accents", "Beautiful, ready-to-gift packaging"],
+      image: "/images/products/glasspot-gift-set.jpg",
       art: ["pine", "orange", "rosemary"],
     },
   ],
@@ -142,8 +150,8 @@ const storeConfig = {
     pickup: {
       enabled: true,
       label: "Local pickup (free)",
-      location: "Your Town, ST", // PLACEHOLDER: pickup town or spot
-      instructions: "We'll email you to arrange a pickup time.", // PLACEHOLDER
+      location: "Syracuse, UT",
+      instructions: "We'll email you to arrange a pickup time.",
     },
     shipping: {
       enabled: true,
@@ -165,8 +173,8 @@ const storeConfig = {
   /* ---------- Social media ----------
      Paste the full link to each page. Leave "" to hide one. */
   social: {
-    instagram: "https://www.instagram.com/", // PLACEHOLDER: your Instagram link
-    facebook: "https://www.facebook.com/", // PLACEHOLDER: your Facebook page link
+    instagram: "https://www.instagram.com/emberandsprigs/",
+    facebook: "https://www.facebook.com/profile.php?id=61597032923398",
   },
 
   /* ---------- Checkout extras ---------- */

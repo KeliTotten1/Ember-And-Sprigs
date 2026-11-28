@@ -34,3 +34,17 @@ test("unknown products, sizes and bad quantities are ignored", () => {
   assert.equal(c.lines.length, 0);
   assert.equal(c.subtotalCents, 0);
 });
+
+test("gift set styles: valid style kept and priced, missing or unknown style dropped", () => {
+  const c = priceCart([
+    { type: "gift", id: "crocpot-gift-set", style: "woodland-green", qty: 1 },
+    { type: "gift", id: "crocpot-gift-set", style: "comfort-white", qty: 2 },
+    { type: "gift", id: "crocpot-gift-set", qty: 1 },
+    { type: "gift", id: "crocpot-gift-set", style: "purple", qty: 1 },
+  ], config);
+  assert.equal(c.lines.length, 2);
+  assert.equal(c.subtotalCents, 4800 * 3);
+  assert.notEqual(c.lines[0].key, c.lines[1].key);
+  assert.match(c.lines[0].variant, /Woodland Christmas/);
+  assert.equal(c.potCount, 0);
+});

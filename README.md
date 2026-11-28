@@ -33,7 +33,7 @@ To check the pricing rule and checkout setup still work after you change things,
 | How many pots unlock the bundle (now 3) | `bundle` → `minPots` |
 | Turn the bundle deal off | `bundle` → `enabled: false` |
 | Scent names, descriptions, ingredients | `scents` |
-| Gift set names, prices, descriptions | `giftSets` (the CrocPot and Glasspot prices are placeholders) |
+| Gift set names, prices, descriptions, contents | `giftSets` (the CrocPot price is a placeholder) |
 | Shipping price, free-shipping amount | `fulfillment` → `shipping` |
 | Pickup location and instructions | `fulfillment` → `pickup` |
 | Turn the gift note on or off | `giftNote` → `enabled` |
@@ -47,7 +47,7 @@ Rules:
 
 The checkout server reads this same file, so prices charged always match the prices shown. Nobody can change a price from their browser.
 
-Items still marked `PLACEHOLDER` in the file: the CrocPot and Glasspot gift set prices and descriptions, and the pickup location.
+Items still marked `PLACEHOLDER` in the file: the CrocPot gift set price and description, the pickup location, and the social media links.
 
 ---
 
