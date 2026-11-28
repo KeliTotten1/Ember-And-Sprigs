@@ -44,3 +44,12 @@ test("styled gift set shows its style on the Stripe line", () => {
   assert.match(p.line_items[0].price_data.product_data.name, /CrocPot Gift Set – Winter White/);
   assert.equal(p.line_items[0].price_data.unit_amount, 4800);
 });
+
+test("embedded checkout: on-site form with a return page", () => {
+  const p = buildSessionParams({ items, fulfillment: "pickup", embedded: true }, "https://emberandsprigs.com");
+  assert.equal(p.ui_mode, "embedded_page");
+  assert.match(p.return_url, /^https:\/\/emberandsprigs\.com\/success\.html\?session_id=\{CHECKOUT_SESSION_ID\}&pickup=1$/);
+  assert.equal(p.success_url, undefined);
+  assert.equal(p.cancel_url, undefined);
+  assert.ok(p.phone_number_collection.enabled);
+});

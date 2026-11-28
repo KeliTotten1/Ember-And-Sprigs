@@ -174,6 +174,15 @@ const storeConfig = {
 
   /* ---------- Social media ----------
      Paste the full link to each page. Leave "" to hide one. */
+  /* ---------- Stripe ----------
+     Your Stripe PUBLISHABLE key (starts with pk_live_). It's public and safe
+     to keep here. With it, checkout happens on your own site; leave it ""
+     to send shoppers to Stripe's checkout page instead. Never put the
+     secret key (sk_...) in this file. */
+  stripe: {
+    publishableKey: "pk_live_51Ug7TlEC9PGj9eFL6x8h5aMv6aRXLhet7GcQGbmzw6GJfO4wftVMr4RCo5k8mmelG6la3691S6NhHv7riM6z0can00Q7JldSqF",
+  },
+
   social: {
     instagram: "https://www.instagram.com/emberandsprigs/",
     facebook: "https://www.facebook.com/profile.php?id=61597032923398",

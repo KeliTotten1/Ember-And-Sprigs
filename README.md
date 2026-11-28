@@ -90,6 +90,10 @@ To go back to testing, put the `sk_test_` key back.
 
 Tip: under **Settings → Emails** in Stripe, turn on "Successful payments" so customers get an automatic receipt.
 
+### On-site checkout
+
+With `stripe.publishableKey` set in `public/store.config.js` (your `pk_live_...` key, which is public), Checkout opens `/checkout.html` on your own site with Stripe's secure form embedded. Clear the key (`""`) to go back to sending shoppers to Stripe's own page. If the form can't load, the page offers Stripe's page as a backup.
+
 ---
 
 ## 5. Put it online

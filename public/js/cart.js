@@ -20,6 +20,7 @@ function load() {
 }
 function save() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch { /* private mode */ }
+  document.dispatchEvent(new CustomEvent("es-cart-change"));
 }
 function getFulfillment() {
   const saved = (() => { try { return localStorage.getItem(FULFILL_KEY); } catch { return null; } })();
@@ -252,8 +253,25 @@ function toast(message) {
   toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
 }
 
+/** What the on-site checkout page needs to start a payment. */
+export function getCheckoutState() {
+  return { items: items.map((i) => ({ ...i })), fulfillment: getFulfillment() };
+}
+
 async function checkout(button) {
+  // With a publishable key set, pay on our own checkout page.
+  if (config.stripe?.publishableKey) {
+    if (location.pathname.endsWith("/checkout.html")) location.reload();
+    else window.location.href = "/checkout.html";
+    return;
+  }
+  return startHostedCheckout(button);
+}
+
+/** Send the shopper to Stripe's own checkout page. */
+export async function startHostedCheckout(button) {
   const errorEl = document.querySelector("[data-checkout-error]");
+  if (!button) button = document.querySelector("[data-checkout]");
   errorEl.hidden = true;
   button.disabled = true;
   const original = button.textContent;
@@ -300,6 +318,7 @@ export function initCart() {
     if (e.target.name === "fulfillment") {
       try { localStorage.setItem(FULFILL_KEY, e.target.value); } catch { /* ignore */ }
       render();
+      document.dispatchEvent(new CustomEvent("es-cart-change"));
     }
   });
   document.addEventListener("keydown", (e) => {

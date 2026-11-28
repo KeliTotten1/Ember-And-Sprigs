@@ -366,3 +366,15 @@ a:hover { text-decoration-color: currentColor; }
 .stock-badge.sold-out { background: #3a2320; color: #ff9d8a; }
 .stock-badge.sold-out::before { background: #ff9d8a; }
 .btn[data-add]:disabled { opacity: .5; cursor: not-allowed; }
+
+/* On-site checkout page */
+.checkout-page h1 { margin-bottom: .4rem; }
+.checkout-meta { color: var(--muted); margin: 0 0 1.25rem; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--ember-ink); font: inherit; text-decoration: underline; cursor: pointer; }
+.checkout-status { color: var(--muted); }
+.checkout-frame { background: #fff; border-radius: var(--radius); overflow: hidden; min-height: 0; }
+.checkout-frame:empty { display: none; }
+.checkout-error { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; margin: 1rem 0; }
+.checkout-error-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .75rem; }
+.checkout-foot { color: var(--muted); font-size: .9rem; margin-top: 1.25rem; }
+.checkout-error-actions [hidden] { display: none; }
