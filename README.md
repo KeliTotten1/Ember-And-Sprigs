@@ -82,9 +82,9 @@ Only the secret key is needed. **Never** put it in any file inside `public/`, an
 ### Going live (taking real payments)
 
 1. In Stripe, finish **Activate payments** (business and bank details).
-2. Switch **Test mode** off and copy the live **Secret key** (`sk_live_...`) from **Developers → API keys**.
+2. Leave the sandbox (click your business name, top left, and pick the live account). Go to **Developers → API keys → Create secret key**, choose "building your own integration" with **Full access**, and copy the `sk_live_...` key. Stripe shows it only once.
 3. On your host (Netlify or Vercel, below), change the `STRIPE_SECRET_KEY` environment variable to the live key, and set `SITE_URL` to your real address, like `https://emberandsprigs.com`.
-4. Redeploy. Place one small real order to confirm, then refund it from the Stripe dashboard.
+4. Redeploy (Netlify: **Deploys → Trigger deploy → Deploy site**; any push to GitHub also redeploys). Place one small real order to confirm, then refund it from the Stripe dashboard.
 
 To go back to testing, put the `sk_test_` key back.
 
