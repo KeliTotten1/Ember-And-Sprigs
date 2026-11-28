@@ -120,7 +120,7 @@ Go to **yoursite.com/admin.html** to set how many of each blend (per size) and g
 
 **One-time setup (Netlify):**
 
-1. **Password:** in Netlify, go to **Site configuration → Environment variables → Add a variable**. Key `ADMIN_PASSWORD`, value: a password only the owner knows. Redeploy.
+1. **Password:** in Netlify, go to **Site configuration → Environment variables → Add a variable** (sometimes labeled "Add key"). Key `ADMIN_PASSWORD`, value: a password only the owner knows. Redeploy.
 2. **Automatic count updates after each sale:** in Stripe (live account), go to **Developers → Webhooks → Add endpoint** (it may be called "Add destination").
    - Endpoint URL: `https://emberandsprigs.com/api/stripe-webhook`
    - Events: `checkout.session.completed` and `checkout.session.async_payment_succeeded`
