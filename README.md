@@ -127,7 +127,7 @@ Go to **yoursite.com/admin.html** to set how many CrocPot (per color) and Glass 
    - After saving, click **Reveal** under "Signing secret" and copy the `whsec_...` value.
    - In Netlify, add an environment variable `STRIPE_WEBHOOK_SECRET` with that value, then redeploy.
 
-Without step 2 the admin page still works; counts just won't go down on their own. Counts are stored in Netlify Blobs (free, built into Netlify). Running locally, they're saved in `.data/store.json`. (The inventory feature is Netlify-only; the Vercel version doesn't include it.)
+To check it's working: after a real order, Stripe's webhook page should show the event with a green 200, and the count on /admin.html should drop. Without step 2 the admin page still works; counts just won't go down on their own. Counts are stored in Netlify Blobs (free, built into Netlify). Running locally, they're saved in `.data/store.json`. (The inventory feature is Netlify-only; the Vercel version doesn't include it.)
 
 ---
 
