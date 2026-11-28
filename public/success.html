@@ -19,13 +19,19 @@
     <div class="wrap">
       <div class="hero-art" id="thanks-pot" aria-hidden="true" style="max-width:280px;margin-bottom:1.5rem"></div>
       <p class="eyebrow">Order received</p>
-      <h1>Thank you! Your pot is on the way.</h1>
-      <p class="lede">We've emailed your receipt. If you chose local pickup, we'll be in touch to arrange a time. Happy simmering!</p>
+      <h1 id="thanks-title">Thank you! Your pot is on the way.</h1>
+      <p class="lede" id="thanks-text">We've emailed your receipt. Happy simmering!</p>
       <a class="btn btn-primary" href="/shop.html">Keep shopping</a>
     </div>
   </section>
 </main>
 <script type="module" src="/js/app.js"></script>
+<script>
+  if (new URLSearchParams(location.search).get("pickup")) {
+    document.getElementById("thanks-title").textContent = "Thank you! Your order is being prepared.";
+    document.getElementById("thanks-text").textContent = "We've emailed your receipt and we'll be in touch to arrange a pickup time. Happy simmering!";
+  }
+</script>
 <script type="module">
   import { clearCart } from "/js/cart.js";
   import { bigPotSvg } from "/js/art.js";
