@@ -357,3 +357,8 @@ a:hover { text-decoration-color: currentColor; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .steam.level-1 path:nth-child(1), .steam.level-2 path:nth-child(-n+2), .steam.level-3 path { opacity: .6; transform: none; }
 }
+
+/* "In stock" badge on product cards (counts set on /admin.html) */
+.stock-badge { display: inline-flex; align-items: center; gap: .4rem; margin: 0 0 .75rem; padding: .3rem .75rem; border-radius: 999px; background: var(--sage-soft); color: var(--sage-ink); font-size: .85rem; font-weight: 700; width: fit-content; }
+.stock-badge::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--sage-ink); }
+.stock-badge[hidden] { display: none; }

@@ -5,6 +5,10 @@ import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { handleCheckout } from "./lib/checkout.js";
+import { handleInventory, handleStripeWebhook } from "./lib/inventory.js";
+import { fileStore } from "./lib/file-store.js";
+
+const store = fileStore();
 
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT = fileURLToPath(new URL("./public", import.meta.url));
@@ -15,14 +19,20 @@ const TYPES = {
   ".jpeg": "image/jpeg", ".webp": "image/webp", ".ico": "image/x-icon",
 };
 
-async function readBody(req) {
+async function readRaw(req) {
   let data = "";
   for await (const chunk of req) {
     data += chunk;
     if (data.length > 100_000) throw new Error("Body too large");
   }
+  return data;
+}
+async function readBody(req) {
+  const data = await readRaw(req);
   return data ? JSON.parse(data) : {};
 }
+const sendJson = (res, status, json) =>
+  res.writeHead(status, { "Content-Type": "application/json", "Cache-Control": "no-store" }).end(JSON.stringify(json));
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
@@ -32,6 +42,18 @@ const server = http.createServer(async (req, res) => {
     try { body = await readBody(req); } catch { res.writeHead(400).end(); return; }
     const { status, json } = await handleCheckout(body, `http://${req.headers.host}`);
     res.writeHead(status, { "Content-Type": "application/json" }).end(JSON.stringify(json));
+    return;
+  }
+  if (url.pathname === "/api/inventory") {
+    let body = {};
+    if (req.method === "POST") { try { body = await readBody(req); } catch { res.writeHead(400).end(); return; } }
+    const { status, json } = await handleInventory(store, { method: req.method, body, password: req.headers["x-admin-password"] });
+    sendJson(res, status, json);
+    return;
+  }
+  if (url.pathname === "/api/stripe-webhook" && req.method === "POST") {
+    const { status, json } = await handleStripeWebhook(store, await readRaw(req), req.headers["stripe-signature"]);
+    sendJson(res, status, json);
     return;
   }
   let path = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, "");

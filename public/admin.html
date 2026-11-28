@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Inventory | Ember &amp; Sprigs</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1b1410">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..600&family=Nunito+Sans:opsz,wght@6..12,400..700&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .admin { max-width: 640px; margin: 0 auto; padding: 2rem 1.1rem 6rem; }
+    .admin h1 { font-size: 2rem; margin: 0 0 .3rem; }
+    .admin .help { color: var(--muted); margin: 0 0 1.5rem; }
+    .admin form.login { display: grid; gap: .75rem; }
+    .admin input[type=password] { min-height: var(--tap); border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 0 1rem; font: inherit; }
+    .inv-group { margin: 1.75rem 0 .5rem; font-family: var(--font-display); text-transform: uppercase; letter-spacing: .06em; color: var(--kraft); font-size: .95rem; }
+    .inv-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+    .inv-row label { flex: 1; }
+    .inv-row small { display: block; color: var(--muted); }
+    .stepper { display: flex; align-items: center; gap: .25rem; }
+    .stepper button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 1.2rem; cursor: pointer; }
+    .stepper input { width: 3.5rem; height: 40px; text-align: center; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; font-weight: 700; }
+    .inv-row.in-stock small { color: var(--sage-ink); }
+    .save-bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--cream-deep); border-top: 1px solid var(--line); padding: .75rem 1.1rem calc(.75rem + env(safe-area-inset-bottom)); }
+    .save-bar .inner { max-width: 640px; margin: 0 auto; display: flex; gap: 1rem; align-items: center; justify-content: space-between; }
+    .status { color: var(--muted); font-size: .95rem; }
+    .error { color: #ff8f7a; }
+  </style>
+</head>
+<body>
+<main class="admin" id="main">
+  <p class="eyebrow">Ember &amp; Sprigs · owner only</p>
+  <h1>Inventory</h1>
+  <p class="help">Set how many of each item are made and ready. Paid orders lower these counts on their own. Anything at 0 can still be ordered as made to order.</p>
+
+  <form class="login" id="login">
+    <label for="pw">Admin password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button class="btn btn-primary" type="submit">Open inventory</button>
+    <p class="status" id="login-status" role="status"></p>
+  </form>
+
+  <form id="inv" hidden></form>
+</main>
+
+<div class="save-bar" id="save-bar" hidden>
+  <div class="inner">
+    <span class="status" id="save-status" role="status">All saved</span>
+    <button class="btn btn-primary" type="submit" form="inv">Save changes</button>
+  </div>
+</div>
+
+<script type="module" src="/js/admin.js"></script>
+</body>
+</html>

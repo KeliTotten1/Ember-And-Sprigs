@@ -114,6 +114,23 @@ After you change `store.config.js` or add photos, push the change to GitHub and 
 
 ---
 
+## 6. Inventory (owner page)
+
+Go to **yoursite.com/admin.html** to set how many of each blend (per size) and gift set are made and ready. Items with a count show an **"In stock · ready now"** badge in the shop. Items at 0 can still be bought as made to order. The page is hidden from search engines and needs a password.
+
+**One-time setup (Netlify):**
+
+1. **Password:** in Netlify, go to **Site configuration → Environment variables → Add a variable**. Key `ADMIN_PASSWORD`, value: a password only the owner knows. Redeploy.
+2. **Automatic count updates after each sale:** in Stripe (live account), go to **Developers → Webhooks → Add endpoint** (it may be called "Add destination").
+   - Endpoint URL: `https://emberandsprigs.com/api/stripe-webhook`
+   - Events: `checkout.session.completed` and `checkout.session.async_payment_succeeded`
+   - After saving, click **Reveal** under "Signing secret" and copy the `whsec_...` value.
+   - In Netlify, add an environment variable `STRIPE_WEBHOOK_SECRET` with that value, then redeploy.
+
+Without step 2 the admin page still works; counts just won't go down on their own. Counts are stored in Netlify Blobs (free, built into Netlify). Running locally, they're saved in `.data/store.json`. (The inventory feature is Netlify-only; the Vercel version doesn't include it.)
+
+---
+
 ## How it's organized
 
 ```
