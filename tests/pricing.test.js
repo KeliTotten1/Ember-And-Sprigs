@@ -7,14 +7,14 @@ const pot = (id, size, qty) => ({ type: "pot", id, size, qty });
 const gift = (id, qty) => ({ type: "gift", id, qty });
 
 test("2 pots: regular prices, needs 1 more", () => {
-  const c = priceCart([pot("sweater-weather", "large", 1), pot("winter-solstice", "mini", 1)], config);
+  const c = priceCart([pot("sweater-weather", "large", 1), pot("spiced-apple-pie", "mini", 1)], config);
   assert.equal(c.subtotalCents, 1500);
   assert.equal(c.bundleActive, false);
   assert.equal(c.potsToBundle, 1);
 });
 
 test("3 pots any mix: Large $8.50, Mini $4", () => {
-  const c = priceCart([pot("sweater-weather", "large", 2), pot("winter-solstice", "mini", 1)], config);
+  const c = priceCart([pot("sweater-weather", "large", 2), pot("spiced-apple-pie", "mini", 1)], config);
   assert.equal(c.bundleActive, true);
   assert.equal(c.subtotalCents, 850 * 2 + 400);
   assert.equal(c.savingsCents, 2500 - 2100);

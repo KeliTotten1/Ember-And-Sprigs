@@ -92,16 +92,6 @@ const storeConfig = {
       image: "/images/products/spiced-apple-pie.jpg",
       art: ["apple", "cinnamon", "anise", "clove"],
     },
-    {
-      id: "winter-solstice",
-      name: "Winter Solstice",
-      tagline: "The quiet glow of the longest night.",
-      description:
-        "A bright, botanical blend of hibiscus tea, rose hips, tangerine peel and cranberries with spruce, balsam, rosemary and warm spice.",
-      ingredients: ["Cloves", "Cinnamon sticks", "Hibiscus tea", "Rosemary sprigs", "Ginger", "Cranberries", "Juniper berries", "Orange slices", "Apple slices", "Tangerine peel", "Spruce sprigs", "Rose hips", "Balsam"],
-      image: "",
-      art: ["orange", "cranberry", "pine", "rosemary", "apple"],
-    },
   ],
 
   /* ---------- Gift sets ----------
@@ -114,7 +104,7 @@ const storeConfig = {
       name: "Gift Set-Mini",
       price: 20,
       description:
-        "One Mini of every blend, wrapped and ready to give. A perfect way to try them all.",
+        "One Mini of all five blends, wrapped and ready to give. A perfect way to try them all.",
       image: "/images/products/gift-set-mini.jpg",
       imageShape: "wide", // landscape photo: shows the whole picture instead of a tall crop
       art: ["orange", "pine", "cinnamon"],

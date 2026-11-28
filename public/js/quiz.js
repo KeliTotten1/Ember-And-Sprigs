@@ -7,7 +7,7 @@ const QUESTIONS = [
   {
     q: "Pick your perfect cozy evening",
     options: [
-      { emoji: "📚", text: "Curled up with a book and a blanket", points: { "sweater-weather": 2, "winter-solstice": 1 } },
+      { emoji: "📚", text: "Curled up with a book and a blanket", points: { "sweater-weather": 2, "spiced-apple-pie": 1 } },
       { emoji: "🥂", text: "A lively holiday get-together with friends", points: { "winter-bourbon-wassail": 2, "gingerbread-kisses": 1 } },
       { emoji: "🎄", text: "Decorating the tree with carols playing", points: { "christmas-tree-farm": 2, "gingerbread-kisses": 1 } },
       { emoji: "🥧", text: "Baking something sweet from scratch", points: { "spiced-apple-pie": 2, "gingerbread-kisses": 1 } },
@@ -19,23 +19,23 @@ const QUESTIONS = [
       { emoji: "☕", text: "Hot cocoa piled with marshmallows", points: { "gingerbread-kisses": 2, "sweater-weather": 1 } },
       { emoji: "🍎", text: "Warm mulled cider", points: { "spiced-apple-pie": 2, "winter-bourbon-wassail": 1 } },
       { emoji: "🥃", text: "Something a little spirited", points: { "winter-bourbon-wassail": 2 } },
-      { emoji: "🍵", text: "A calming herbal tea", points: { "winter-solstice": 2, "christmas-tree-farm": 1 } },
+      { emoji: "🍵", text: "A calming herbal tea", points: { "winter-bourbon-wassail": 2, "christmas-tree-farm": 1 } },
     ],
   },
   {
     q: "Your dream winter getaway",
     options: [
-      { emoji: "🏔️", text: "A snowy cabin deep in the pines", points: { "christmas-tree-farm": 2, "winter-solstice": 1 } },
+      { emoji: "🏔️", text: "A snowy cabin deep in the pines", points: { "christmas-tree-farm": 2, "sweater-weather": 1 } },
       { emoji: "🏡", text: "Grandma's kitchen on a holiday morning", points: { "gingerbread-kisses": 2, "spiced-apple-pie": 1 } },
       { emoji: "🌟", text: "A twinkly Christmas market at night", points: { "winter-bourbon-wassail": 2, "gingerbread-kisses": 1 } },
-      { emoji: "❄️", text: "A quiet morning watching fresh snow fall", points: { "winter-solstice": 2, "sweater-weather": 1 } },
+      { emoji: "❄️", text: "A quiet morning watching fresh snow fall", points: { "christmas-tree-farm": 2, "sweater-weather": 1 } },
     ],
   },
   {
     q: "Which word feels most like home?",
     options: [
       { emoji: "🔥", text: "Warm", points: { "sweater-weather": 2, "spiced-apple-pie": 1 } },
-      { emoji: "🌲", text: "Fresh", points: { "christmas-tree-farm": 2, "winter-solstice": 1 } },
+      { emoji: "🌲", text: "Fresh", points: { "christmas-tree-farm": 2, "spiced-apple-pie": 1 } },
       { emoji: "🍪", text: "Sweet", points: { "gingerbread-kisses": 2, "spiced-apple-pie": 1 } },
       { emoji: "✨", text: "Festive", points: { "winter-bourbon-wassail": 2, "christmas-tree-farm": 1 } },
     ],
