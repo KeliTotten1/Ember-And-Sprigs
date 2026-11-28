@@ -10,13 +10,6 @@ giftGrid.innerHTML = config.giftSets.map(giftCard).join("");
 wireCards(scentGrid);
 wireCards(giftGrid);
 
-const { large, mini } = config.sizes;
-const bundleText = document.getElementById("bundle-text");
-if (config.bundle.enabled) {
-  bundleText.innerHTML = `<strong>Bundle any ${config.bundle.minPots}:</strong> mix and match ${config.bundle.minPots} or more blends and Large drops to ${m(large.bundlePrice)}, Mini to ${m(mini.bundlePrice)}. Gift sets aren't included.`;
-} else {
-  document.getElementById("bundle-banner").hidden = true;
-}
 
 if (new URLSearchParams(location.search).get("checkout") === "cancelled") {
   const n = document.getElementById("cancel-notice");
