@@ -1,5 +1,12 @@
-# Always fetch the latest admin page and scripts
-/admin.html
+# Browsers always check for the latest pages, scripts and settings, so
+# visitors see updates right away (images can still be cached).
+/*.html
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache
+/store.config.js
   Cache-Control: no-cache
 /js/*
+  Cache-Control: no-cache
+/css/*
   Cache-Control: no-cache
