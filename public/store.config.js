@@ -27,7 +27,7 @@ const storeConfig = {
      and sizes), every pot switches to its `bundlePrice` above.
      Gift sets never count toward this and are never discounted. */
   bundle: {
-    enabled: true,
+    enabled: false, // set to true to bring the bundle deal back
     minPots: 3,
   },
 

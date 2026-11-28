@@ -139,7 +139,7 @@ function render({ bump = false } = {}) {
     <li class="cart-line">
       <div>
         <h3>${l.name}</h3>
-        <div class="variant">${l.type === "pot" ? `${l.variant} simmer pot` : l.style ? `${l.variant} · gift set` : "Gift set · not part of bundle"}</div>
+        <div class="variant">${l.type === "pot" ? `${l.variant} simmer pot` : l.style ? `${l.variant} · gift set` : config.bundle.enabled ? "Gift set · not part of bundle" : "Gift set"}</div>
       </div>
       <div class="price">
         ${l.discounted ? `<s aria-label="was">${formatMoney(l.regularUnitCents * l.qty)}</s><span class="deal">${formatMoney(l.lineCents)}</span>` : formatMoney(l.lineCents)}
