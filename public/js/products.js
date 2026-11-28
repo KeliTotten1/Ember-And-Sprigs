@@ -23,7 +23,6 @@ export function scentCard(scent, { headingLevel = 3, withId = true } = {}) {
       <div class="card-title-row"><${h}>${scent.name}</${h}></div>
       ${scent.blurb ? `<p class="card-desc">${scent.blurb}</p>` : ""}
       <p class="tags"><span class="tags-label">Ingredients:</span> ${scent.ingredients.join(", ")}</p>
-      <p class="stock-badge" data-stock hidden></p>
       <div class="card-actions">
         <fieldset class="size-picker"><legend class="visually-hidden">Size</legend>${sizes}</fieldset>
         ${qtyAndButton(n, scent.name)}
@@ -48,7 +47,7 @@ export function giftCard(gift) {
       <div class="card-title-row"><h3>${gift.name}</h3><p class="card-price">${money(gift.price)}</p></div>
       <p class="card-desc">${gift.description}</p>
       ${gift.includes?.length ? `<ul class="includes" aria-label="Each gift set includes">${gift.includes.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
-      <p class="stock-badge" data-stock hidden></p>
+      ${gift.trackStock ? '<p class="stock-badge" data-stock hidden></p>' : ""}
       <div class="card-actions">${styles}${qtyAndButton(n, gift.name)}</div>
     </div>
   </article>`;

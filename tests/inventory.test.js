@@ -7,12 +7,9 @@ function memStore() {
   return { getJSON: async (k) => m.get(k) ?? null, setJSON: async (k, v) => void m.set(k, v) };
 }
 
-test("lists every blend size and gift style", () => {
+test("lists only products marked trackStock", () => {
   const keys = inventoryItems().map((i) => i.key);
-  assert.ok(keys.includes("sweater-weather:large"));
-  assert.ok(keys.includes("sweater-weather:mini"));
-  assert.ok(keys.includes("crocpot-gift-set:woodland-green"));
-  assert.ok(keys.includes("gift-set-mini"));
+  assert.deepEqual(keys, ["crocpot-gift-set:woodland-green", "crocpot-gift-set:comfort-white"]);
 });
 
 test("stock keys match cart lines", () => {
@@ -22,12 +19,12 @@ test("stock keys match cart lines", () => {
 });
 
 test("cleans counts and never goes below zero", () => {
-  const c = cleanCounts({ "sweater-weather:large": "3", "bogus": 5, "gift-set-mini": -2 });
-  assert.equal(c["sweater-weather:large"], 3);
-  assert.equal(c["gift-set-mini"], 0);
+  const c = cleanCounts({ "crocpot-gift-set:woodland-green": "3", "bogus": 5, "crocpot-gift-set:comfort-white": -2 });
+  assert.equal(c["crocpot-gift-set:woodland-green"], 3);
+  assert.equal(c["crocpot-gift-set:comfort-white"], 0);
   assert.equal(c.bogus, undefined);
-  const after = applySale(c, [{ key: "sweater-weather:large", qty: 5 }]);
-  assert.equal(after["sweater-weather:large"], 0);
+  const after = applySale(c, [{ key: "crocpot-gift-set:woodland-green", qty: 5 }]);
+  assert.equal(after["crocpot-gift-set:woodland-green"], 0);
 });
 
 test("saving needs the admin password", async () => {
@@ -35,10 +32,10 @@ test("saving needs the admin password", async () => {
   const store = memStore();
   const bad = await handleInventory(store, { method: "POST", body: { counts: {} }, password: "nope" });
   assert.equal(bad.status, 401);
-  const ok = await handleInventory(store, { method: "POST", body: { counts: { "sweater-weather:mini": 4 } }, password: "secret-pw" });
+  const ok = await handleInventory(store, { method: "POST", body: { counts: { "crocpot-gift-set:comfort-white": 4 } }, password: "secret-pw" });
   assert.equal(ok.status, 200);
   const pub = await handleInventory(store, { method: "GET" });
-  assert.equal(pub.json.counts["sweater-weather:mini"], 4);
+  assert.equal(pub.json.counts["crocpot-gift-set:comfort-white"], 4);
   delete process.env.ADMIN_PASSWORD;
 });
 
@@ -50,19 +47,20 @@ test("paid order webhook lowers counts once", async () => {
   const fake = {
     webhooks: real.webhooks,
     checkout: { sessions: { listLineItems: async () => ({ data: [
-      { quantity: 2, price: { product: { metadata: { product_id: "sweater-weather", size: "large", style: "" } } } },
+      { quantity: 2, price: { product: { metadata: { product_id: "crocpot-gift-set", size: "", style: "comfort-white" } } } },
+      { quantity: 1, price: { product: { metadata: { product_id: "sweater-weather", size: "large", style: "" } } } },
       { quantity: 1, price: { product: { metadata: { product_id: "crocpot-gift-set", size: "", style: "woodland-green" } } } },
     ] }) } },
   };
   const store = memStore();
-  await store.setJSON("inventory", { "sweater-weather:large": 5, "crocpot-gift-set:woodland-green": 1 });
+  await store.setJSON("inventory", { "crocpot-gift-set:comfort-white": 5, "crocpot-gift-set:woodland-green": 1 });
   const payload = JSON.stringify({ id: "evt_1", type: "checkout.session.completed", data: { object: { id: "cs_1", payment_status: "paid" } } });
   const sig = real.webhooks.generateTestHeaderString({ payload, secret: "whsec_test" });
   const { handleStripeWebhook } = await import("../lib/inventory.js");
   assert.equal((await handleStripeWebhook(store, payload, sig, fake)).status, 200);
   await handleStripeWebhook(store, payload, sig, fake); // Stripe retry: no double count
   const inv = await store.getJSON("inventory");
-  assert.equal(inv["sweater-weather:large"], 3);
+  assert.equal(inv["crocpot-gift-set:comfort-white"], 3);
   assert.equal(inv["crocpot-gift-set:woodland-green"], 0);
   const bad = await handleStripeWebhook(store, payload, "t=1,v1=bad", fake);
   assert.equal(bad.status, 400);

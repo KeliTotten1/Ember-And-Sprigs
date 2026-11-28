@@ -20,7 +20,7 @@ async function api(body) {
 }
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const note = (n) => (n > 0 ? `${n} ready now` : "Made to order");
+const note = (n) => (n > 0 ? `${n} ready now` : "None ready");
 
 function render({ items, counts }) {
   let html = "", group = "";

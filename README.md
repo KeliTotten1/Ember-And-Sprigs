@@ -116,7 +116,7 @@ After you change `store.config.js` or add photos, push the change to GitHub and 
 
 ## 6. Inventory (owner page)
 
-Go to **yoursite.com/admin.html** to set how many of each blend (per size) and gift set are made and ready. Items with a count show an **"In stock · ready now"** badge in the shop. Items at 0 can still be bought as made to order. The page is hidden from search engines and needs a password.
+Go to **yoursite.com/admin.html** to set how many CrocPot gift sets are ready in each color. When a color has stock, the shop shows an **"In stock · ready now"** badge. To track another product, add `trackStock: true` to it in `store.config.js`. The page is hidden from search engines and needs a password.
 
 **One-time setup (Netlify):**
 

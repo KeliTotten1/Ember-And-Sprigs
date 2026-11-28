@@ -97,7 +97,8 @@ const storeConfig = {
   /* ---------- Gift sets ----------
      Gift sets have one fixed price. They never count toward the bundle
      and are never discounted. `includes` (optional) lists what's inside.
-     `styles` (optional) lets the customer choose a style or color. */
+     `styles` (optional) lets the customer choose a style or color.
+     `trackStock: true` puts it on the owner's inventory page (/admin.html). */
   giftSets: [
     {
       id: "gift-set-mini",
@@ -118,6 +119,7 @@ const storeConfig = {
     },
     {
       id: "crocpot-gift-set",
+      trackStock: true, // owner sets how many are ready on /admin.html
       name: "CrocPot Gift Set",
       price: 48,
       description:
