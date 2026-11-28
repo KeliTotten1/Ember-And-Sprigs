@@ -92,3 +92,7 @@ login.addEventListener("submit", (e) => {
 });
 
 if (password) open();
+
+document.getElementById("show-pw").addEventListener("change", (e) => {
+  document.getElementById("pw").type = e.target.checked ? "text" : "password";
+});

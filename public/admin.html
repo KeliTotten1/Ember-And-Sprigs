@@ -38,6 +38,7 @@
   <form class="login" id="login">
     <label for="pw">Admin password</label>
     <input id="pw" type="password" autocomplete="current-password" required>
+    <label style="display:flex;gap:.5rem;align-items:center;color:var(--muted)"><input type="checkbox" id="show-pw"> Show password</label>
     <button class="btn btn-primary" type="submit">Open inventory</button>
     <p class="status" id="login-status" role="status"></p>
   </form>
@@ -52,6 +53,6 @@
   </div>
 </div>
 
-<script type="module" src="/js/admin.js?v=3"></script>
+<script type="module" src="/js/admin.js?v=4"></script>
 </body>
 </html>
