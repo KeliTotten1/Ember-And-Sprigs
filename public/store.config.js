@@ -23,8 +23,9 @@ const storeConfig = {
   },
 
   /* ---------- The bundle discount rule ----------
-     When the cart has at least `minPots` simmer pots (any mix of scents
-     and sizes), every pot switches to its `bundlePrice` above.
+     Each size counts on its own: with at least `minPots` Larges (any mix
+     of scents), every Large switches to its `bundlePrice`; same for Minis.
+     Mixing sizes doesn't count (2 Large + 1 Mini stays full price).
      Gift sets never count toward this and are never discounted. */
   bundle: {
     enabled: true,

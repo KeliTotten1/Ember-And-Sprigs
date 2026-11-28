@@ -1,7 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildSessionParams, handleCheckout } from "../lib/checkout.js";
-import config from "../public/store.config.js";
 
 const items = [
   { type: "pot", id: "sweater-weather", size: "large", qty: 2 },
@@ -9,9 +8,10 @@ const items = [
   { type: "gift", id: "gift-set-mini", qty: 1 },
 ];
 
-test("shipping order: live prices, address collection, flat rate, gift note", () => {
+test("shipping order: mixed sizes at full price, address collection, flat rate, gift note", () => {
   const p = buildSessionParams({ items, fulfillment: "shipping" }, "http://localhost:3000");
-  const expected = config.bundle.enabled ? [850, 400, 2000] : [1000, 500, 2000];
+  // 2 Large + 1 Mini: mixed sizes, so no bundle price
+  const expected = [1000, 500, 2000];
   assert.deepEqual(p.line_items.map((l) => l.price_data.unit_amount), expected);
   assert.ok(p.shipping_address_collection);
   assert.equal(p.shipping_options[0].shipping_rate_data.fixed_amount.amount, 800);

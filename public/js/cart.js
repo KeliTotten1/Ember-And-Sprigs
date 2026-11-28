@@ -39,7 +39,8 @@ export function addToCart(item, qty = 1) {
   render({ bump: true });
   const before = priceCart(items.map((i) => (itemKey(i) === key ? { ...i, qty: i.qty - qty } : i)), config);
   const after = priceCart(items, config);
-  const unlockedNow = after.bundleActive && !before.bundleActive;
+  const activeNames = (c) => c.bundleSizes.filter((x) => x.active).map((x) => x.size);
+  const unlockedNow = activeNames(after).some((sz) => !activeNames(before).includes(sz));
   const name = productName(item);
   toast(unlockedNow ? `Added ${name}. Bundle price unlocked! 🎉` : `Added ${qty} × ${name} to your pot`);
 }
@@ -77,25 +78,34 @@ function ingredientList() {
 function potMood(cart) {
   if (cart.itemCount === 0) return { steam: 0, fill: 0, flame: 0 };
   const min = config.bundle.minPots;
-  const progress = config.bundle.enabled ? Math.min(cart.potCount / min, 1) : 1;
-  const steam = cart.bundleActive ? 3 : cart.potCount >= min - 1 ? 2 : 1;
+  const best = Math.max(0, ...cart.bundleSizes.map((x) => x.count));
+  const progress = config.bundle.enabled ? Math.min(best / min, 1) : 1;
+  const steam = cart.bundleActive ? 3 : best >= min - 1 ? 2 : 1;
   return { steam, fill: Math.min(cart.itemCount / (min * 2), 1), flame: 0.4 + progress * 0.6 };
 }
 
 function meterMessage(cart) {
   const { minPots, enabled } = config.bundle;
-  const L = config.sizes.large, M = config.sizes.mini;
   if (!enabled) return { text: cart.itemCount ? "Your pot is simmering nicely." : "Your pot is empty.", pct: cart.itemCount ? 100 : 0 };
-  const pct = Math.round(Math.min(cart.potCount / minPots, 1) * 100);
-  if (cart.bundleActive) {
-    return {
-      text: `Bundle price unlocked! Large ${formatMoney(L.bundlePrice * 100)}, Mini ${formatMoney(M.bundlePrice * 100)}`,
-      pct: 100, unlocked: true,
-    };
+  const sizes = cart.bundleSizes;
+  const plural = (n, label) => `${n} ${label}${n === 1 ? "" : "s"}`;
+  const best = Math.max(0, ...sizes.map((x) => x.count));
+  const pct = Math.round(Math.min(best / minPots, 1) * 100);
+  const unlocked = sizes.filter((x) => x.active);
+  const started = sizes.filter((x) => x.count > 0 && !x.active).sort((a, b) => a.need - b.need);
+  const parts = [];
+  if (unlocked.length) {
+    parts.push(`Bundle price unlocked: ${unlocked.map((x) => `${x.label}s ${formatMoney(x.bundlePrice * 100)}`).join(", ")}!`);
   }
-  if (cart.potCount === 0 && cart.itemCount === 0) return { text: `Add ${minPots} simmer pots to unlock the bundle price!`, pct: 0 };
-  const n = cart.potsToBundle;
-  return { text: `Add ${n} more pot${n === 1 ? "" : "s"} to unlock the bundle price!`, pct };
+  if (started.length) {
+    const x = started[0];
+    parts.push(`Add ${plural(x.need, `more ${x.label}`)} to get the ${x.label} bundle price.`);
+  }
+  if (!parts.length) {
+    const names = sizes.map((x) => `${minPots} ${x.label}s`).join(" or ");
+    parts.push(`Add ${names} to unlock the bundle price!`);
+  }
+  return { text: parts.join(" "), pct: unlocked.length ? 100 : pct, unlocked: unlocked.length > 0 };
 }
 
 /* ---------- Rendering ---------- */

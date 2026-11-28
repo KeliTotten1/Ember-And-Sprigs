@@ -39,13 +39,25 @@ export function priceCart(items, config) {
 
   const potCount = clean.filter((i) => i.type === "pot").reduce((n, i) => n + i.qty, 0);
   const minPots = config.bundle.minPots;
-  const bundleActive = Boolean(config.bundle.enabled) && potCount >= minPots;
-  const potsToBundle = config.bundle.enabled ? Math.max(0, minPots - potCount) : 0;
+  const enabled = Boolean(config.bundle.enabled);
+
+  // The bundle counts each size on its own: 3+ Larges (any scents) makes
+  // every Large the bundle price; 3+ Minis does the same for Minis.
+  // Mixing sizes doesn't count (2 Large + 1 Mini = regular prices).
+  const sizes = Object.entries(config.sizes).map(([size, info]) => {
+    const count = clean.filter((i) => i.type === "pot" && i.size === size).reduce((n, i) => n + i.qty, 0);
+    const active = enabled && count >= minPots;
+    return { size, label: info.label, bundlePrice: info.bundlePrice, count, active, need: Math.max(0, minPots - count) };
+  });
+  const activeSizes = new Set(sizes.filter((x) => x.active).map((x) => x.size));
+  const bundleActive = activeSizes.size > 0;
+  const started = sizes.filter((x) => x.count > 0 && !x.active);
+  const potsToBundle = !enabled ? 0 : started.length ? Math.min(...started.map((x) => x.need)) : bundleActive ? 0 : minPots;
 
   const lines = clean.map((i) => {
     if (i.type === "pot") {
       const regular = toCents(i.sizeInfo.price);
-      const unit = bundleActive ? toCents(i.sizeInfo.bundlePrice) : regular;
+      const unit = activeSizes.has(i.size) ? toCents(i.sizeInfo.bundlePrice) : regular;
       return {
         key: itemKey(i),
         type: "pot",
@@ -83,6 +95,7 @@ export function priceCart(items, config) {
     potCount,
     itemCount: lines.reduce((n, l) => n + l.qty, 0),
     bundleActive,
+    bundleSizes: sizes,
     potsToBundle,
     subtotalCents,
     savingsCents: regularCents - subtotalCents,

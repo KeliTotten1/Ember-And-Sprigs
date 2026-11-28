@@ -9,23 +9,40 @@ import { priceCart } from "../public/js/pricing.js";
 const pot = (id, size, qty) => ({ type: "pot", id, size, qty });
 const gift = (id, qty) => ({ type: "gift", id, qty });
 
-test("2 pots: regular prices, needs 1 more", () => {
+test("1 Large + 1 Mini: regular prices, needs 2 more of a size", () => {
   const c = priceCart([pot("sweater-weather", "large", 1), pot("spiced-apple-pie", "mini", 1)], config);
   assert.equal(c.subtotalCents, 1500);
   assert.equal(c.bundleActive, false);
+  assert.equal(c.potsToBundle, 2);
+});
+
+test("mixing sizes doesn't count: 2 Large + 1 Mini stays full price", () => {
+  const c = priceCart([pot("sweater-weather", "large", 2), pot("spiced-apple-pie", "mini", 1)], config);
+  assert.equal(c.bundleActive, false);
+  assert.equal(c.subtotalCents, 2500);
   assert.equal(c.potsToBundle, 1);
 });
 
-test("3 pots any mix: Large $8.50, Mini $4", () => {
-  const c = priceCart([pot("sweater-weather", "large", 2), pot("spiced-apple-pie", "mini", 1)], config);
+test("3 Larges, any scents: Larges $8.50 each", () => {
+  const c = priceCart([pot("sweater-weather", "large", 2), pot("spiced-apple-pie", "large", 1)], config);
   assert.equal(c.bundleActive, true);
-  assert.equal(c.subtotalCents, 850 * 2 + 400);
-  assert.equal(c.savingsCents, 2500 - 2100);
+  assert.equal(c.subtotalCents, 850 * 3);
+});
+
+test("3 Minis: Minis $4 each", () => {
+  const c = priceCart([pot("sweater-weather", "mini", 1), pot("gingerbread-kisses", "mini", 2)], config);
+  assert.equal(c.subtotalCents, 400 * 3);
+});
+
+test("3 Larges + 2 Minis: only the Larges get the bundle price", () => {
+  const c = priceCart([pot("sweater-weather", "large", 3), pot("spiced-apple-pie", "mini", 2)], config);
+  assert.equal(c.subtotalCents, 850 * 3 + 500 * 2);
+  assert.equal(c.savingsCents, 450);
 });
 
 test("gift sets don't count toward 3 and are never discounted", () => {
   const c = priceCart([pot("sweater-weather", "large", 2), gift("gift-set-mini", 3)], config);
-  assert.equal(c.bundleActive, false);
+  assert.equal(c.bundleActive, false); // 2 Larges + gift sets: no bundle
   assert.equal(c.subtotalCents, 2000 + 6000);
   const c2 = priceCart([pot("sweater-weather", "mini", 3), gift("gift-set-mini", 1)], config);
   assert.equal(c2.bundleActive, true);
