@@ -2,9 +2,7 @@
 import config from "../store.config.js";
 import { initCart } from "./cart.js";
 
-const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f3e8d4"/>
-  <path d="M20 8c4 5 7 8 7 13a7 7 0 0 1-14 0c0-3 2-5 3-7 1 3 2 4 4 4-2-3-1-7 0-10z" fill="#c2571a"/>
-  <path d="M20 33V22M20 27l-4-3M20 25l4-3" stroke="#6b8f57" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>`;
+const LOGO = `<img class="logo-mark" src="/images/logo.png" alt="" width="44" height="44">`;
 
 const NAV = [
   ["/", "Home"],
