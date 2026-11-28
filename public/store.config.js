@@ -101,10 +101,17 @@ const storeConfig = {
   giftSets: [
     {
       id: "gift-set-mini",
-      name: "Gift Set-Mini",
+      name: "The Holiday Scent Collection",
       price: 20,
       description:
-        "One Mini of all five blends, wrapped and ready to give. A perfect way to try them all.",
+        "All five holiday blends as minis in one festive sampler. Just add water and simmer. Great for gifts, stocking stuffers or finding your favorite. A $25 value for $20.",
+      includes: [
+        "Christmas Tree Farm: evergreen, citrus and spice",
+        "Spiced Apple Pie: apple, cinnamon and bakery spice",
+        "Gingerbread Kisses: ginger, vanilla and holiday spice",
+        "Sweater Weather: citrus, apple and warm spice",
+        "Winter Bourbon Wassail: apple, citrus and mulling spice",
+      ],
       image: "/images/products/gift-set-mini.jpg",
       imageShape: "wide", // landscape photo: shows the whole picture instead of a tall crop
       art: ["orange", "pine", "cinnamon"],
