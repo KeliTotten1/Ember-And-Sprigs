@@ -115,7 +115,8 @@ const storeConfig = {
       price: 20,
       description:
         "One Mini of every blend, wrapped and ready to give. A perfect way to try them all.",
-      image: "",
+      image: "/images/products/gift-set-mini.jpg",
+      imageShape: "wide", // landscape photo: shows the whole picture instead of a tall crop
       art: ["orange", "pine", "cinnamon"],
     },
     {

@@ -41,7 +41,7 @@ export function giftCard(gift) {
     : "";
   return `
   <article class="card" data-product="${gift.id}" data-type="gift" id="${gift.id}">
-    <div class="card-media">${productMedia(gift, `${gift.name} with its contents, gift-wrapped`)}</div>
+    <div class="card-media${gift.imageShape === "wide" ? " wide" : ""}">${productMedia(gift, `${gift.name} with its contents, gift-wrapped`)}</div>
     <div class="card-body">
       <div class="card-title-row"><h3>${gift.name}</h3><p class="card-price">${money(gift.price)}</p></div>
       <p class="card-desc">${gift.description}</p>
