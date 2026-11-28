@@ -15,12 +15,11 @@ export function scentCard(scent, { headingLevel = 3, withId = true } = {}) {
       <label><input type="radio" name="size-${n}" value="${key}"${i === 0 ? " checked" : ""}>
       <span>${s.label}<small>${money(s.price)}</small></span></label>`)
     .join("");
-  const prices = Object.values(config.sizes).map((s) => s.price);
   return `
   <article class="card" data-product="${scent.id}" data-type="pot"${withId ? ` id="${scent.id}"` : ""}>
     <div class="card-media">${productMedia(scent, `${scent.name} simmer pot blend in its kraft bag`)}</div>
     <div class="card-body">
-      <div class="card-title-row"><${h}>${scent.name}</${h}><p class="card-price">from ${money(Math.min(...prices))}</p></div>
+      <div class="card-title-row"><${h}>${scent.name}</${h}></div>
       ${scent.blurb ? `<p class="card-desc">${scent.blurb}</p>` : ""}
       <p class="tags"><span class="tags-label">Ingredients:</span> ${scent.ingredients.join(", ")}</p>
       <div class="card-actions">
