@@ -45,6 +45,6 @@ test("gift set styles: valid style kept and priced, missing or unknown style dro
   assert.equal(c.lines.length, 2);
   assert.equal(c.subtotalCents, 4800 * 3);
   assert.notEqual(c.lines[0].key, c.lines[1].key);
-  assert.match(c.lines[0].variant, /Woodland Christmas/);
+  assert.match(c.lines[0].variant, /Forest Green/);
   assert.equal(c.potCount, 0);
 });

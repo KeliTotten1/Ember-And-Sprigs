@@ -128,8 +128,8 @@ const storeConfig = {
       image: "/images/products/crocpot-gift-set-both.jpg",
       // Styles the customer picks from. Each needs a unique lowercase `id`.
       styles: [
-        { id: "woodland-green", label: "Woodland Christmas", detail: "Forest Green", image: "/images/products/crocpot-gift-set-green.jpg" },
-        { id: "comfort-white", label: "Christmas Comfort", detail: "Winter White", image: "/images/products/crocpot-gift-set-white.jpg" },
+        { id: "woodland-green", label: "Forest Green", image: "/images/products/crocpot-gift-set-green.jpg" },
+        { id: "comfort-white", label: "Winter White", image: "/images/products/crocpot-gift-set-white.jpg" },
       ],
       art: ["apple", "anise", "cranberry"],
     },
