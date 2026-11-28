@@ -83,6 +83,7 @@ export function wireCards(root) {
       return;
     }
     if (e.target.closest("[data-add]")) {
+      if (card.dataset.soldOut === "true") return;
       const qty = Math.min(50, Math.max(1, parseInt(qtyInput.value, 10) || 1));
       const type = card.dataset.type;
       const size = type === "pot" ? card.querySelector('input[name^="size-"]:checked')?.value : undefined;

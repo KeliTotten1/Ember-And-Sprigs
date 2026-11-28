@@ -65,3 +65,14 @@ test("paid order webhook lowers counts once", async () => {
   const bad = await handleStripeWebhook(store, payload, "t=1,v1=bad", fake);
   assert.equal(bad.status, 400);
 });
+
+test("checkout stops when a CrocPot color is sold out", async () => {
+  const { checkStock } = await import("../lib/checkout.js");
+  const store = memStore();
+  await store.setJSON("inventory", { "crocpot-gift-set:woodland-green": 1, "crocpot-gift-set:comfort-white": 0 });
+  const croc = (style, qty) => ({ items: [{ type: "gift", id: "crocpot-gift-set", style, qty }] });
+  await checkStock(croc("woodland-green", 1), store); // ok
+  await assert.rejects(checkStock(croc("woodland-green", 2), store), /only 1/);
+  await assert.rejects(checkStock(croc("comfort-white", 1), store), /sold out/);
+  await checkStock({ items: [{ type: "pot", id: "sweater-weather", size: "large", qty: 9 }] }, store); // blends not tracked
+});

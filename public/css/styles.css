@@ -362,3 +362,6 @@ a:hover { text-decoration-color: currentColor; }
 .stock-badge { display: inline-flex; align-items: center; gap: .4rem; margin: 0 0 .75rem; padding: .3rem .75rem; border-radius: 999px; background: var(--sage-soft); color: var(--sage-ink); font-size: .85rem; font-weight: 700; width: fit-content; }
 .stock-badge::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--sage-ink); }
 .stock-badge[hidden] { display: none; }
+.stock-badge.sold-out { background: #3a2320; color: #ff9d8a; }
+.stock-badge.sold-out::before { background: #ff9d8a; }
+.btn[data-add]:disabled { opacity: .5; cursor: not-allowed; }

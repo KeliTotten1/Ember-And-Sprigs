@@ -40,7 +40,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method !== "POST") { res.writeHead(405).end(); return; }
     let body;
     try { body = await readBody(req); } catch { res.writeHead(400).end(); return; }
-    const { status, json } = await handleCheckout(body, `http://${req.headers.host}`);
+    const { status, json } = await handleCheckout(body, `http://${req.headers.host}`, store);
     res.writeHead(status, { "Content-Type": "application/json" }).end(JSON.stringify(json));
     return;
   }
