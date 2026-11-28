@@ -141,7 +141,7 @@ const storeConfig = {
       description:
         "Give the gift of cozy this Christmas! Handcrafted simmer pot blends made with real dried fruits, fragrant spices and natural botanicals, beautifully packaged and ready to give. Perfect for teachers, coworkers, neighbors, hostess gifts or anyone who loves a cozy home.",
       includes: ["Glass simmer pot", "Three mini simmer pot blends", "Decorative ribbon and festive botanical accents", "Beautiful, ready-to-gift packaging"],
-      image: "/images/products/glasspot-gift-set.jpg",
+      image: "/images/products/glasspot-gift-set-2.jpg",
       art: ["pine", "orange", "rosemary"],
     },
   ],
