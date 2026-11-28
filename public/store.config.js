@@ -112,8 +112,7 @@ const storeConfig = {
         "Sweater Weather: citrus, apple and warm spice",
         "Winter Bourbon Wassail: apple, citrus and mulling spice",
       ],
-      image: "/images/products/gift-set-mini.jpg",
-      imageShape: "wide", // landscape photo: shows the whole picture instead of a tall crop
+      image: "/images/products/gift-set-mini-2.jpg",
       art: ["orange", "pine", "cinnamon"],
     },
     {
