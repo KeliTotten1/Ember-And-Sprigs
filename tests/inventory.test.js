@@ -9,7 +9,7 @@ function memStore() {
 
 test("lists only products marked trackStock", () => {
   const keys = inventoryItems().map((i) => i.key);
-  assert.deepEqual(keys, ["crocpot-gift-set:woodland-green", "crocpot-gift-set:comfort-white"]);
+  assert.deepEqual(keys, ["crocpot-gift-set:woodland-green", "crocpot-gift-set:comfort-white", "glasspot-gift-set"]);
 });
 
 test("stock keys match cart lines", () => {

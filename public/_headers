@@ -1,0 +1,5 @@
+# Always fetch the latest admin page and scripts
+/admin.html
+  Cache-Control: no-cache
+/js/*
+  Cache-Control: no-cache

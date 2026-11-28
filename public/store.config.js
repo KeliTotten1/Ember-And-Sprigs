@@ -135,6 +135,7 @@ const storeConfig = {
     },
     {
       id: "glasspot-gift-set",
+      trackStock: true, // owner sets how many are ready on /admin.html
       name: "Glass Simmer Pot Gift Set",
       price: 36,
       description:
