@@ -41,7 +41,7 @@ test("empty cart and missing key give friendly errors", async () => {
 
 test("styled gift set shows its style on the Stripe line", () => {
   const p = buildSessionParams({ items: [{ type: "gift", id: "crocpot-gift-set", style: "comfort-white", qty: 1 }], fulfillment: "pickup" }, "http://x");
-  assert.match(p.line_items[0].price_data.product_data.name, /CrocPot Gift Set – Winter White/);
+  assert.match(p.line_items[0].price_data.product_data.name, /Crockpot Gift Set – Winter White/);
   assert.equal(p.line_items[0].price_data.unit_amount, 4800);
 });
 

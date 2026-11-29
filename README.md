@@ -33,7 +33,7 @@ To check the pricing rule and checkout setup still work after you change things,
 | How many pots unlock the bundle (now 3) | `bundle` → `minPots` |
 | Turn the bundle deal off | `bundle` → `enabled: false` |
 | Scent names, descriptions, ingredients | `scents` |
-| Gift set names, prices, descriptions, contents | `giftSets` (the CrocPot price is a placeholder) |
+| Gift set names, prices, descriptions, contents | `giftSets` (the Crockpot price is a placeholder) |
 | Shipping price, free-shipping amount | `fulfillment` → `shipping` |
 | Pickup location and instructions | `fulfillment` → `pickup` |
 | Turn the gift note on or off | `giftNote` → `enabled` |
@@ -47,7 +47,7 @@ Rules:
 
 The checkout server reads this same file, so prices charged always match the prices shown. Nobody can change a price from their browser.
 
-Items still marked `PLACEHOLDER` in the file: the CrocPot gift set price and description, the pickup location, and the social media links.
+Items still marked `PLACEHOLDER` in the file: the Crockpot gift set price and description, the pickup location, and the social media links.
 
 ---
 
@@ -120,7 +120,7 @@ After you change `store.config.js` or add photos, push the change to GitHub and 
 
 ## 6. Inventory (owner page)
 
-Go to **yoursite.com/admin.html** to set how many CrocPot (per color) and Glass gift sets are ready. When a color has stock, the shop shows **"In stock · ready now"**. At 0 it shows **"Sold out"**, the Add button is disabled, and checkout refuses it. To track another product, add `trackStock: true` to it in `store.config.js`. The page is hidden from search engines and needs a password.
+Go to **yoursite.com/admin.html** to set how many Crockpot (per color) and Glass gift sets are ready. When a color has stock, the shop shows **"In stock · ready now"**. At 0 it shows **"Sold out"**, the Add button is disabled, and checkout refuses it. To track another product, add `trackStock: true` to it in `store.config.js`. The page is hidden from search engines and needs a password.
 
 **One-time setup (Netlify):**
 

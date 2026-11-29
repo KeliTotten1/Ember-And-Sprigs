@@ -22,8 +22,8 @@ function paint(root, counts) {
     const badge = card.querySelector("[data-stock]");
     if (!badge) return;
     const key = keyFor(card);
-    if (!(key in counts)) return;
-    const soldOut = counts[key] <= 0;
+    // Never set on the admin page yet = 0, same as checkout treats it.
+    const soldOut = (counts[key] ?? 0) <= 0;
     const text = soldOut ? "Sold out" : "In stock · ready now";
     // Only touch the page when something changed (avoids observer loops).
     if (badge.textContent !== text) badge.textContent = text;

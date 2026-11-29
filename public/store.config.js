@@ -121,7 +121,7 @@ const storeConfig = {
     {
       id: "crocpot-gift-set",
       trackStock: true, // owner sets how many are ready on /admin.html
-      name: "CrocPot Gift Set",
+      name: "Crockpot Gift Set",
       price: 48,
       description:
         "A little luxury, a little warmth and a whole lot of cozy! Give someone special the ultimate cozy home experience with this beautifully assembled holiday gift set. Handcrafted and packaged with care in Syracuse, Utah.",
@@ -131,6 +131,7 @@ const storeConfig = {
       styles: [
         { id: "woodland-green", label: "Forest Green", image: "/images/products/crocpot-gift-set-green.jpg" },
         { id: "comfort-white", label: "Winter White", image: "/images/products/crocpot-gift-set-white.jpg" },
+        { id: "silent-night", label: "Silent Night", image: "/images/products/crocpot-gift-set-black.jpg" },
       ],
       art: ["apple", "anise", "cranberry"],
     },

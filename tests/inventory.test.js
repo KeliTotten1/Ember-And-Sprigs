@@ -9,7 +9,7 @@ function memStore() {
 
 test("lists only products marked trackStock", () => {
   const keys = inventoryItems().map((i) => i.key);
-  assert.deepEqual(keys, ["crocpot-gift-set:woodland-green", "crocpot-gift-set:comfort-white", "glasspot-gift-set"]);
+  assert.deepEqual(keys, ["crocpot-gift-set:woodland-green", "crocpot-gift-set:comfort-white", "crocpot-gift-set:silent-night", "glasspot-gift-set"]);
 });
 
 test("stock keys match cart lines", () => {
@@ -66,7 +66,7 @@ test("paid order webhook lowers counts once", async () => {
   assert.equal(bad.status, 400);
 });
 
-test("checkout stops when a CrocPot color is sold out", async () => {
+test("checkout stops when a Crockpot color is sold out", async () => {
   const { checkStock } = await import("../lib/checkout.js");
   const store = memStore();
   await store.setJSON("inventory", { "crocpot-gift-set:woodland-green": 1, "crocpot-gift-set:comfort-white": 0 });
