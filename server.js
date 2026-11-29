@@ -6,6 +6,7 @@ import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { handleCheckout } from "./lib/checkout.js";
 import { handleInventory, handleStripeWebhook } from "./lib/inventory.js";
+import { handleVisit, handleVisitStats } from "./lib/visits.js";
 import { fileStore } from "./lib/file-store.js";
 
 const store = fileStore();
@@ -48,6 +49,18 @@ const server = http.createServer(async (req, res) => {
     let body = {};
     if (req.method === "POST") { try { body = await readBody(req); } catch { res.writeHead(400).end(); return; } }
     const { status, json } = await handleInventory(store, { method: req.method, body, password: req.headers["x-admin-password"] });
+    sendJson(res, status, json);
+    return;
+  }
+  if (url.pathname === "/api/visit" && req.method === "POST") {
+    let body = {};
+    try { body = await readBody(req); } catch { /* ignore */ }
+    await handleVisit(store, { body, userAgent: req.headers["user-agent"] });
+    res.writeHead(204).end();
+    return;
+  }
+  if (url.pathname === "/api/visits") {
+    const { status, json } = await handleVisitStats(store, { password: req.headers["x-admin-password"] });
     sendJson(res, status, json);
     return;
   }

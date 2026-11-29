@@ -83,3 +83,15 @@ mobileNav.addEventListener("click", (e) => {
 });
 
 initCart();
+
+// Visitor counter (shown on /admin.html). No cookies, nothing personal.
+// The owner's own browser is skipped once they've opened the admin page.
+try {
+  if (!localStorage.getItem("es-owner") && location.protocol.startsWith("http")) {
+    const today = new Date().toDateString();
+    const newVisitor = localStorage.getItem("es-visit-day") !== today;
+    localStorage.setItem("es-visit-day", today);
+    const path = location.pathname;
+    navigator.sendBeacon?.("/api/visit", JSON.stringify({ path, newVisitor }));
+  }
+} catch { /* never break the page */ }

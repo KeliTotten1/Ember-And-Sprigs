@@ -122,6 +122,8 @@ After you change `store.config.js` or add photos, push the change to GitHub and 
 
 Go to **yoursite.com/admin.html** to set how many Crockpot (per color) and Glass gift sets are ready. When a color has stock, the shop shows **"In stock · ready now"**. At 0 it shows **"Sold out"**, the Add button is disabled, and checkout refuses it. To track another product, add `trackStock: true` to it in `store.config.js`. The page is hidden from search engines and needs a password.
 
+The same page shows **visitor numbers**: visitors and page views for today, the last 7 days and the last 30 days, and the most-viewed pages. It uses no cookies and stores nothing personal, only daily counts. Search-engine bots are skipped, and once you open the admin page on a phone or computer, that device stops counting as a visitor.
+
 **One-time setup (Netlify):**
 
 1. **Password:** in Netlify, go to **Site configuration → Environment variables → Add a variable** (sometimes labeled "Add key"). Key `ADMIN_PASSWORD`, value: a password only the owner knows. Redeploy.

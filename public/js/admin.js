@@ -78,7 +78,9 @@ async function open() {
   try {
     const data = await api({ check: true });
     sessionStorage.setItem(PW_KEY, password);
+    localStorage.setItem("es-owner", "1"); // don't count the owner as a visitor
     render(data);
+    loadVisits();
   } catch (err) {
     sessionStorage.removeItem(PW_KEY);
     loginStatus.innerHTML = `<span class="error">${esc(err.message)}</span>`;
@@ -96,3 +98,23 @@ if (password) open();
 document.getElementById("show-pw").addEventListener("change", (e) => {
   document.getElementById("pw").type = e.target.checked ? "text" : "password";
 });
+
+// ---------- Visitors ----------
+const visitsBox = document.getElementById("visits");
+async function loadVisits() {
+  try {
+    const res = await fetch("/api/visits", { method: "POST", headers: { "x-admin-password": password } });
+    if (!res.ok) return;
+    const { days } = await res.json();
+    const sum = (n, k) => days.slice(0, n).reduce((t, d) => t + (d[k] || 0), 0);
+    const pages = {};
+    days.forEach((d) => Object.entries(d.pages || {}).forEach(([p, n]) => (pages[p] = (pages[p] || 0) + n)));
+    const top = Object.entries(pages).sort((a, b) => b[1] - a[1]);
+    const tile = (label, n) => `<div class="v-tile"><strong>${sum(n, "visitors")}</strong><span>${label}</span><small>${sum(n, "views")} page views</small></div>`;
+    visitsBox.innerHTML = `
+      <h2 class="inv-group">Visitors</h2>
+      <div class="v-tiles">${tile("Today", 1)}${tile("Last 7 days", 7)}${tile("Last 30 days", 30)}</div>
+      ${top.length ? `<p class="help">Most viewed (30 days): ${top.map(([p, n]) => `${esc(p)} ${n}`).join(" · ")}</p>` : `<p class="help">No visits counted yet. Numbers start from today.</p>`}`;
+    visitsBox.hidden = false;
+  } catch { /* leave hidden */ }
+}
