@@ -378,3 +378,15 @@ a:hover { text-decoration-color: currentColor; }
 .checkout-error-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .75rem; }
 .checkout-foot { color: var(--muted); font-size: .9rem; margin-top: 1.25rem; }
 .checkout-error-actions [hidden] { display: none; }
+
+/* Home: big, obvious ways into the shop */
+.btn-big { font-size: 1.2rem; min-height: 60px; padding-inline: 2.5rem; }
+@media (max-width: 599px) { .hero-ctas .btn-big, .shop-start .btn-big { width: 100%; } }
+.shop-start h2 { margin-bottom: .5rem; }
+.shop-tiles { display: grid; gap: 1rem; margin: 2rem 0; }
+@media (min-width: 700px) { .shop-tiles { grid-template-columns: 1fr 1fr; gap: 1.5rem; } }
+.shop-tile { position: relative; display: block; border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 3; color: #fff; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+.shop-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.shop-tile:hover img, .shop-tile:focus-visible img { transform: scale(1.04); }
+.shop-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(27,20,16,.85) 0%, rgba(27,20,16,0) 55%); }
+.shop-tile-label { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.1rem; z-index: 1; font: 700 1.5rem/1.2 var(--font-display, inherit); }
