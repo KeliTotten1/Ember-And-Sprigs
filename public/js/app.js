@@ -55,7 +55,7 @@ function footer() {
     <div class="wrap footer-grid">
       <div>
         <a class="logo" href="/">${LOGO}<span>Ember &amp; Sprigs</span></a>
-        <p style="margin-top:.75rem">Homemade stovetop simmer pots, dried and blended by hand.${pickup.enabled ? ` Local pickup in ${pickup.location}.` : ""}</p>
+        <p style="margin-top:.75rem">Homemade simmer pot blends, dried and blended by hand.${pickup.enabled ? ` Local pickup in ${pickup.location}.` : ""}</p>
       </div>
       <div><h2 class="visually-hidden">Shop</h2><ul class="footer-links">
         <li><a href="/shop.html">All scents</a></li><li><a href="/shop.html#gift-sets">Gift sets</a></li><li><a href="/quiz.html">Find your scent</a></li></ul></div>

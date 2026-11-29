@@ -2,7 +2,7 @@
   "name": "ember-and-sprigs",
   "version": "1.0.0",
   "private": true,
-  "description": "Ember & Sprigs: homemade stovetop simmer pots shop",
+  "description": "Ember & Sprigs: homemade simmer pot blends shop",
   "type": "module",
   "scripts": {
     "dev": "node --env-file-if-exists=.env server.js",

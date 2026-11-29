@@ -1,6 +1,6 @@
 # Ember & Sprigs shop
 
-A mobile-first shop for Ember & Sprigs homemade stovetop simmer pots. It has a home page, a shop, a "Find Your Scent" quiz, an animated Simmer Pot cart with the bundle discount, and secure Stripe Checkout with local pickup or shipping and an optional gift note.
+A mobile-first shop for Ember & Sprigs homemade simmer pot blends. It has a home page, a shop, a "Find Your Scent" quiz, an animated Simmer Pot cart with the bundle discount, and secure Stripe Checkout with local pickup or shipping and an optional gift note.
 
 The site is plain HTML, CSS and JavaScript with no build step. The only server code is one small function that starts Stripe Checkout. Customers type their card on Stripe's own page, so card numbers never touch your site.
 
