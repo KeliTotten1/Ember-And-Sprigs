@@ -166,6 +166,21 @@ const storeConfig = {
     },
   },
 
+  /* ---------- Thank-you email ----------
+     Sent automatically from your Gmail to each website customer right
+     after they pay. It greets them by first name, lists what they ordered,
+     and says "picked up" or "shipped" to match their choice.
+     Set enabled: false to stop sending. (Setup: README, section 7.) */
+  thankYouEmail: {
+    enabled: true,
+    fromName: "Keli at Ember & Sprigs",
+    replyTo: "info@emberandsprigs.com",
+    subject: "Thank you for your order from Ember & Sprigs!",
+    processingTime: "5-7 days",
+    website: "https://emberandsprigs.com",
+    signature: ["Keli", "Ember & Sprigs"],
+  },
+
   /* ---------- Made to order ----------
      Your processing time, shown on the shop page, in the cart and on
      Stripe's payment page. Change the wording or days any time. */

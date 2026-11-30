@@ -137,6 +137,27 @@ To check it's working: after a real order, Stripe's webhook page should show the
 
 ---
 
+## 7. Automatic thank-you email
+
+Right after someone pays on the website, they get a personal thank-you email from your Gmail. It greets them by first name, lists what they ordered, gives the 5-7 day processing time, and says you'll email when it's **ready to be picked up** or when it **has shipped**, to match what they chose. It's signed by Keli, links to emberandsprigs.com, and replies go to info@emberandsprigs.com. Each one also shows in your Gmail **Sent** folder.
+
+To change the wording, edit `thankYouEmail` in `public/store.config.js`. To turn it off, set `enabled: false` there.
+
+**One-time setup (about 5 minutes):**
+
+1. **Make an app password in Google.** Sign in to the Gmail account the emails should come from, then open https://myaccount.google.com/apppasswords. Type a name like `Website` and click **Create**. Copy the 16-letter password Google shows (you only see it once).
+   - If that page says app passwords aren't available, turn on **2-Step Verification** first at https://myaccount.google.com/security, then try again.
+2. **Add it to Netlify.** Go to **Site configuration → Environment variables → Add a variable** and add two:
+   - `GMAIL_ADDRESS`: the Gmail address you just signed in with
+   - `GMAIL_APP_PASSWORD`: the 16 letters (spaces are fine)
+3. **Redeploy:** **Deploys → Trigger deploy → Deploy site**.
+
+The email rides on the same Stripe webhook as the inventory counts (section 6, step 2). If counts already go down after a sale, there's nothing else to do.
+
+To check it's working: place a small real order with your own email, then refund it in Stripe. In Stripe's webhook page, the event's response says `"email":"sent"`. If it says `failed`, the app password was probably copied wrong. A failed email never stops the order from being recorded.
+
+---
+
 ## How it's organized
 
 ```
@@ -152,6 +173,7 @@ public/
   js/art.js           the illustrated ingredients and pots
   images/products/    your product photos
 lib/checkout.js       builds the Stripe Checkout session
+lib/thank-you.js      the automatic thank-you email
 api/checkout.js       Vercel function
 netlify/functions/    Netlify function
 server.js             local dev server
