@@ -14,7 +14,7 @@ test("shipping order: mixed sizes at full price, address collection, flat rate, 
   const expected = [1000, 500, 2000];
   assert.deepEqual(p.line_items.map((l) => l.price_data.unit_amount), expected);
   assert.ok(p.shipping_address_collection);
-  assert.equal(p.shipping_options[0].shipping_rate_data.fixed_amount.amount, 800);
+  assert.equal(p.shipping_options[0].shipping_rate_data.fixed_amount.amount, 1200);
   assert.equal(p.custom_fields[0].key, "gift_note");
   assert.match(p.success_url, /^http:\/\/localhost:3000\/success\.html/);
 });

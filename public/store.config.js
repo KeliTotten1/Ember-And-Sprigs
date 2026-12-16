@@ -159,7 +159,7 @@ const storeConfig = {
     shipping: {
       enabled: true,
       label: "Standard shipping",
-      flatRate: 8, // flat shipping price in dollars
+      flatRate: 12, // flat shipping price in dollars
       freeOver: 0, // Free shipping when the order is at least this much. 0 = never free.
       allowedCountries: ["US"],
       deliveryEstimate: { min: 3, max: 7 }, // business days
